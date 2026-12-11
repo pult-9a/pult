@@ -2,162 +2,324 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Пульт дня — 9А</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Пульт дня 9А</title>
 <style>
-:root{--bg:#0a0a0a;--card:#141414;--text:#fafafa;--sub:#888;--accent:#f59e0b;--soft:rgba(245,158,11,.14);--at:#0a0a0a;--bd:rgba(255,255,255,.08)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:14px 12px 28px;max-width:480px;margin-inline:auto;transition:.25s}
-.hd,.tw,.hb,.ls,.ck,.lb{display:flex;justify-content:space-between;align-items:center}
-.hd{margin-bottom:12px}.tw{gap:8px}
-.bg{background:var(--soft);color:var(--accent);font-weight:700;font-size:12px;padding:3px 9px;border-radius:99px}
-h1{font-size:19px;margin:0}
-button,.tab{transition:transform .15s cubic-bezier(.34,1.56,.64,1);cursor:pointer}
-button:active,.tab:active{transform:scale(.92)}
-.sb{background:var(--card);color:var(--text);border:1px solid var(--bd);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:600}
-.sp{display:none;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;margin-bottom:12px}
-.sp.open{display:block}
-.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.to{padding:8px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--text);font-size:12px;font-weight:600;display:flex;align-items:center;gap:8px}
-.dot{width:10px;height:10px;border-radius:50%}
-.qrbox{text-align:center;padding:8px 0 4px}
-.qrbox img{width:170px;height:170px;border-radius:12px;background:#fff;padding:8px}
-.cd{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:15px;margin-bottom:10px}
-.lb{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
-.tm{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
-.ct{font-size:11px;color:var(--accent);font-weight:700}
-.dt{font-size:12px;color:var(--sub);text-align:right;text-transform:capitalize}
-.wbar{margin-top:10px;padding-top:8px;border-top:1px solid var(--bd);font-size:12px;color:var(--sub);display:flex;justify-content:space-between}
-.bell-bar{background:var(--soft);color:var(--accent);padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:10px;text-align:center}
-.tv{font-size:46px;font-weight:700;text-align:center;margin:2px 0 12px;font-variant-numeric:tabular-nums}
-.bt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
-button.pr{background:var(--accent);color:var(--at);border:none;padding:10px;border-radius:12px;font-weight:700;font-size:14px}
-button.sc{background:var(--bg);color:var(--text);border:1px solid var(--bd);padding:10px;border-radius:12px;font-weight:600;font-size:14px}
-.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:10px}
-.tab{background:var(--bg);border:1px solid var(--bd);color:var(--sub);padding:6px 0;border-radius:8px;font-size:12px;font-weight:700;text-align:center}
-.tab.act{background:var(--accent);color:var(--at);border-color:var(--accent)}
-.ls,.hb{padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px}
-.ls:last-child,.hb:last-child{border:none;padding-bottom:0}
-.nm{color:var(--sub);font-size:12px;margin-right:6px;font-weight:600}
-.cab{color:var(--accent);background:var(--soft);font-weight:600;padding:2px 8px;border-radius:6px;font-size:11px}
-.row{display:flex;gap:6px;margin-bottom:8px}
-input,select{background:var(--bg);border:1px solid var(--bd);color:var(--text);padding:8px 10px;border-radius:10px;font-size:13px;outline:none;width:100%}
-.hl{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1}
-.hb input{display:none}
-.cb{width:19px;height:19px;border-radius:6px;border:2px solid var(--sub);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.hb input:checked+.cb{background:var(--accent);border-color:var(--accent)}
-.hb input:checked+.cb::after{content:"✓";color:var(--at);font-size:11px;font-weight:900}
-.hb input:checked~.ht{text-decoration:line-through;color:var(--sub)}
-.del{background:none;border:none;color:var(--sub);font-size:16px;padding:0 6px}
-.gbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
-.gb{background:var(--bg);border:1px solid var(--bd);color:var(--text);padding:8px;border-radius:10px;font-weight:700;font-size:14px}
-.glist{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.gtag{background:var(--soft);color:var(--accent);padding:4px 9px;border-radius:8px;font-size:13px;font-weight:700}
-.ghint,.morse-out{font-size:13px;color:var(--accent);margin-top:8px;background:var(--bg);padding:9px 10px;border-radius:10px;border:1px solid var(--bd);word-break:break-all}
-.morse-out{font-family:monospace;font-size:16px;letter-spacing:2px;min-height:38px}
+  :root {
+    --bg: #0b0b0c; --card: #161618; --card-inner: #1f1f23;
+    --text: #f4f4f6; --muted: #8e8e93; --accent: #f59e0b;
+    --accent-dark: rgba(245, 158, 11, 0.16); --accent-glow: rgba(245, 158, 11, 0.35);
+    --border: #26262a; --btn-sec: #252529;
+  }
+  body.theme-green { --accent: #10b981; --accent-dark: rgba(16, 185, 129, 0.16); --accent-glow: rgba(16, 185, 129, 0.35); }
+  body.theme-blue { --accent: #3b82f6; --accent-dark: rgba(59, 130, 246, 0.16); --accent-glow: rgba(59, 130, 246, 0.35); }
+  body.theme-purple { --accent: #a855f7; --accent-dark: rgba(168, 85, 247, 0.16); --accent-glow: rgba(168, 85, 247, 0.35); }
+  body.theme-light {
+    --bg: #f2f2f7; --card: #ffffff; --card-inner: #f4f4f6;
+    --text: #1c1c1e; --muted: #6e6e73; --accent: #f59e0b;
+    --accent-dark: #fef3c7; --accent-glow: rgba(245, 158, 11, 0.3);
+    --border: #e5e5ea; --btn-sec: #e5e5ea;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); padding: 14px; max-width: 480px; margin: 0 auto; transition: background 0.3s, color 0.3s; }
+  button, .lesson-row, .habit-item, .grade-pill { transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s, box-shadow 0.25s; }
+  button:active, .lesson-row:active, .habit-item:active, .grade-pill:active { transform: scale(0.93); }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .title-wrap { display: flex; align-items: center; gap: 8px; }
+  h1 { font-size: 20px; font-weight: 700; }
+  .badge { background: var(--accent-dark); color: var(--accent); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
+  .header-btns { display: flex; gap: 8px; }
+  .pill-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .color-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 12px; position: relative; overflow: hidden; transition: border-color 0.3s, box-shadow 0.3s; }
+  .card.running-glow { border-color: var(--accent); box-shadow: 0 0 20px var(--accent-dark); }
+  .card-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+  .clock-row { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .city { color: var(--accent); font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+  .time { font-size: 32px; font-weight: 700; letter-spacing: 0.5px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .date-box { text-align: right; font-size: 13px; color: var(--muted); line-height: 1.35; }
+  .weather-row { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; font-size: 13px; }
+  .weather-temp { color: var(--muted); }
+  .weather-tip { color: var(--accent); font-weight: 600; }
+  @keyframes pulseTimer {
+    0%, 100% { transform: scale(1); text-shadow: 0 0 10px var(--accent-dark); }
+    50% { transform: scale(1.04); text-shadow: 0 0 24px var(--accent-glow); }
+  }
+  .timer-display { text-align: center; font-size: 48px; font-weight: 800; margin: 8px 0 16px; font-variant-numeric: tabular-nums; transition: color 0.3s; }
+  .timer-display.active { color: var(--accent); animation: pulseTimer 2s infinite ease-in-out; }
+  .timer-btns { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; }
+  .btn-main { background: var(--accent); color: #000; border: none; border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .btn-sub { background: var(--btn-sec); color: var(--text); border: none; border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .progress-track { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: var(--card-inner); }
+  .progress-fill { height: 100%; width: 100%; background: var(--accent); transition: width 1s linear, background 0.3s; }
+  .reset-link { color: var(--muted); text-transform: none; font-weight: 500; cursor: pointer; font-size: 12px; }
+  .status-banner { background: var(--accent-dark); color: var(--accent); text-align: center; padding: 10px; border-radius: 12px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+  .days-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 14px; }
+  .day-btn { background: var(--card-inner); color: var(--text); border: none; border-radius: 10px; padding: 8px 0; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .day-btn.active { background: var(--accent); color: #000; }
+  .lesson-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .lesson-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .lesson-left { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .lesson-num { color: var(--muted); font-size: 13px; font-weight: 600; width: 20px; }
+  .room-badge { background: var(--accent-dark); color: var(--accent); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 8px; }
+  .input-row { display: flex; gap: 8px; }
+  input[type="text"], select { width: 100%; background: var(--card-inner); border: 1px solid var(--border); color: var(--text); padding: 12px 14px; border-radius: 12px; font-size: 14px; outline: none; }
+  .btn-sq { background: var(--accent); color: #000; border: none; border-radius: 12px; width: 44px; flex-shrink: 0; font-size: 18px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .hw-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .hw-item { display: flex; justify-content: space-between; align-items: center; background: var(--card-inner); padding: 10px 12px; border-radius: 10px; font-size: 14px; }
+  .hw-item.done span { text-decoration: line-through; color: var(--muted); }
+  .del-btn { background: none; border: none; color: var(--muted); font-size: 16px; cursor: pointer; padding: 0 4px; }
+  .avg-score { color: var(--accent); font-size: 15px; font-weight: 700; }
+  .grade-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+  .grade-add { background: var(--card-inner); border: 1px solid var(--border); color: var(--text); padding: 10px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .grades-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; min-height: 28px; }
+  .grade-pill { background: var(--accent-dark); color: var(--accent); width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .grade-hint { background: var(--card-inner); text-align: center; padding: 10px; border-radius: 10px; font-size: 13px; color: var(--muted); }
+  .clear-subj { display: block; text-align: right; color: var(--muted); font-size: 12px; margin-top: 10px; cursor: pointer; }
+  .habit-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 14px; }
+  .habit-item:last-child { border-bottom: none; }
+  .checkbox { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--muted); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 12px; font-weight: 700; transition: 0.2s; }
+  .habit-item.checked .checkbox { background: var(--accent); border-color: var(--accent); color: #000; transform: scale(1.1); }
+  .habit-item.checked span { text-decoration: line-through; color: var(--muted); }
+  .morse-out { background: var(--card-inner); border-radius: 12px; padding: 12px 14px; margin-top: 10px; min-height: 42px; color: var(--accent); font-size: 18px; letter-spacing: 3px; font-weight: 700; word-break: break-all; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); align-items: center; justify-content: center; z-index: 99; padding: 20px; }
+  .modal.open { display: flex; }
+  .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; text-align: center; max-width: 310px; width: 100%; }
+  .modal-box img { width: 200px; height: 200px; border-radius: 12px; margin: 14px auto; display: block; background: #fff; padding: 8px; }
 </style>
 </head>
 <body>
-<div class="hd">
-  <div class="tw"><h1>Пульт дня</h1><span class="bg">9А</span></div>
-  <div class="tw">
-    <button class="sb" onclick="tglBox('qrp')">QR</button>
-    <button class="sb" onclick="tglBox('sp')">Тема</button>
+<header>
+  <div class="title-wrap"><h1>Пульт дня</h1><span class="badge">9А</span></div>
+  <div class="header-btns">
+    <button class="pill-btn" onclick="openQR()">QR</button>
+    <button class="pill-btn" onclick="nextTheme()"><span class="color-dot"></span>Цвет</button>
+  </div>
+</header>
+
+<div class="card">
+  <div class="clock-row">
+    <div><div class="city">Новосибирск</div><div class="time" id="clock">00:00:00</div></div>
+    <div class="date-box" id="dateBox">Пятница<br>11 Декабря</div>
+  </div>
+  <div class="weather-row">
+    <span class="weather-temp" id="weatherTemp">Новосибирск: -9°C</span>
+    <span class="weather-tip">Зарядка на улице</span>
   </div>
 </div>
-<div class="sp" id="qrp">
-  <div class="lb" style="margin:0">Поделиться пультом (сканируй камерой)</div>
-  <div class="qrbox"><img id="qrimg" alt="QR-код"><div style="font-size:11px;color:var(--sub);margin-top:6px">Резервный вход без NFC</div></div>
-</div>
-<div class="sp" id="sp">
-  <div class="lb" style="margin:0">Оформление</div>
-  <div class="tg">
-    <button class="to" onclick="st('amber')"><span class="dot" style="background:#f59e0b"></span>Графит</button>
-    <button class="to" onclick="st('emerald')"><span class="dot" style="background:#10b981"></span>Изумруд</button>
-    <button class="to" onclick="st('violet')"><span class="dot" style="background:#a855f7"></span>Аметист</button>
-    <button class="to" onclick="st('light')"><span class="dot" style="background:#ea580c"></span>Светлая</button>
+
+<div class="card" id="timerCard">
+  <div class="card-head"><span>Фокус-таймер</span><span id="timerState">25 мин</span></div>
+  <div class="timer-display" id="timerDisplay">25:00</div>
+  <div class="timer-btns">
+    <button class="btn-main" onclick="startTimer()">Старт</button>
+    <button class="btn-sub" onclick="pauseTimer()">Пауза</button>
+    <button class="btn-sub" onclick="resetTimer()">Сброс</button>
   </div>
+  <div class="progress-track"><div class="progress-fill" id="timerBar"></div></div>
 </div>
-<div class="cd">
-  <div class="ck"><div><div class="ct">Новосибирск</div><div class="tm" id="nt">--:--:--</div></div><div class="dt" id="nd">...</div></div>
-  <div class="wbar"><span id="wtemp">Погода: загрузка...</span><span id="wmode" style="color:var(--accent);font-weight:600"></span></div>
+
+<div class="card">
+  <div class="card-head"><span>Расписание (нажми чтобы изменить)</span><span class="reset-link" onclick="resetSchedule()">Сброс</span></div>
+  <div class="status-banner" id="lessonStatus">Уроки на сегодня закончились</div>
+  <div class="days-grid" id="daysGrid"></div>
+  <div id="lessonsList"></div>
 </div>
-<div class="cd"><div class="lb"><span>Фокус-таймер</span><span>25 мин</span></div><div class="tv" id="dp">25:00</div><div class="bt"><button class="pr" onclick="go()">Старт</button><button class="sc" onclick="pa()">Пауза</button><button class="sc" onclick="rs()">Сброс</button></div></div>
-<div class="cd">
-  <div class="lb"><span>Расписание (нажми чтобы изменить)</span><button class="del" style="font-size:11px" onclick="rstSch()">Сброс</button></div>
-  <div class="bell-bar" id="bstat">Загрузка звонков...</div>
-  <div class="tabs" id="dtabs"></div>
-  <div id="llist"></div>
+
+<div class="card">
+  <div class="card-head"><span>Домашнее задание</span><span id="hwCount">0</span></div>
+  <div class="input-row">
+    <input type="text" id="hwInput" placeholder="Предмет и задание...">
+    <button class="btn-sq" onclick="addHW()">+</button>
+  </div>
+  <div class="hw-list" id="hwList"></div>
 </div>
-<div class="cd"><div class="lb"><span>Домашнее задание</span><span id="hwc">0</span></div><div class="row"><input type="text" id="hwin" placeholder="Предмет и задание..."><button class="pr" style="width:auto;padding:0 14px" onclick="addHw()">+</button></div><div id="hwlist"></div></div>
-<div class="cd">
-  <div class="lb"><span>Оценки и средний балл</span><span id="avg" style="color:var(--accent);font-size:13px">0.00</span></div>
-  <select id="subj" onchange="renderG()"><option>Алгебра</option><option>Геометрия</option><option>Русский язык</option><option>Литература</option><option>Физика</option><option>Химия</option><option>Информатика</option><option>Английский</option><option>История</option><option>Обществознание</option><option>Биология</option><option>География</option><option>Технология</option></select>
-  <div class="gbtns"><button class="gb" onclick="addG(5)">+5</button><button class="gb" onclick="addG(4)">+4</button><button class="gb" onclick="addG(3)">+3</button><button class="gb" onclick="addG(2)">+2</button></div>
-  <div class="glist" id="glist"></div>
-  <div class="ghint" id="ghint">Добавьте оценки, чтобы увидеть прогноз</div>
-  <div style="text-align:right;margin-top:6px"><button class="del" style="font-size:11px" onclick="clrG()">Очистить предмет</button></div>
+
+<div class="card">
+  <div class="card-head"><span>Оценки и средний балл</span><span class="avg-score" id="avgScore">0.00</span></div>
+  <select id="subjectSelect" onchange="renderGrades()"></select>
+  <div class="grade-btns">
+    <button class="grade-add" onclick="addGrade(5)">+5</button>
+    <button class="grade-add" onclick="addGrade(4)">+4</button>
+    <button class="grade-add" onclick="addGrade(3)">+3</button>
+    <button class="grade-add" onclick="addGrade(2)">+2</button>
+  </div>
+  <div class="grades-list" id="gradesList"></div>
+  <div class="grade-hint" id="gradeHint">Добавьте оценки по предмету</div>
+  <span class="clear-subj" onclick="clearSubject()">Очистить предмет</span>
 </div>
-<div class="cd">
-  <div class="lb"><span>Привычки</span><span id="hc">0 / 4</span></div>
-  <div class="hb"><label class="hl"><input type="checkbox" id="h1" onchange="sv()"><span class="cb"></span><span class="ht">Сделать домашнее задание</span></label></div>
-  <div class="hb"><label class="hl"><input type="checkbox" id="h2" onchange="sv()"><span class="cb"></span><span class="ht">Почитать книгу 20 минут</span></label></div>
-  <div class="hb"><label class="hl"><input type="checkbox" id="h3" onchange="sv()"><span class="cb"></span><span class="ht">Выпить 1.5 литра воды</span></label></div>
-  <div class="hb"><label class="hl"><input type="checkbox" id="h4" onchange="sv()"><span class="cb"></span><span class="ht">Тренировка 2 часа</span></label></div>
+
+<div class="card">
+  <div class="card-head"><span>Привычки</span><span id="habitCount">1 / 4</span></div>
+  <div id="habitsList"></div>
 </div>
-<div class="cd">
-  <div class="lb"><span>Тренажер азбуки Морзе</span><button class="del" style="font-size:11px" onclick="rndMorse()">Слово</button></div>
-  <div class="row"><input type="text" id="minp" placeholder="Введите слово..." oninput="updMorse()"><button class="pr" style="width:auto;padding:0 14px" onclick="playMorse()">▶</button></div>
-  <div class="morse-out" id="mout">• − − • • •</div>
+
+<div class="card">
+  <div class="card-head"><span>Тренажёр азбуки Морзе</span><span style="text-transform:none;">Слово</span></div>
+  <div class="input-row">
+    <input type="text" id="morseInput" placeholder="Введите слово..." oninput="updateMorse()">
+    <button class="btn-sq" onclick="playMorse()">▶</button>
+  </div>
+  <div class="morse-out" id="morseOut">· − · · ·</div>
+</div>
+
+<div class="modal" id="qrModal" onclick="this.classList.remove('open')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3>QR-код пульта</h3>
+    <img id="qrImg" src="" alt="Загрузка QR...">
+    <div id="qrLinkText" style="font-size:12px; color:var(--muted); word-break:break-all; margin-bottom:12px;"></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+      <button class="btn-main" onclick="copyPultLink()">Копировать</button>
+      <button class="btn-sub" onclick="changePultLink()">Ссылка</button>
+    </div>
+    <button class="btn-sub" style="width:100%" onclick="document.getElementById('qrModal').classList.remove('open')">Закрыть</button>
+  </div>
 </div>
 <script>
-function vib(){if(navigator.vibrate)navigator.vibrate(25)}
-function tglBox(id){vib();var el=document.getElementById(id),op=el.classList.contains('open');document.getElementById('sp').classList.remove('open');document.getElementById('qrp').classList.remove('open');if(!op)el.classList.add('open')}
-var pageUrl=location.href.startsWith('http')?location.href:atob('aHR0cHM6Ly9kbWl0cmlkb2xza2kyMDExLXBuZy5naXRodWIuaW8vcHVsdC8=');
-document.getElementById('qrimg').src=atob('aHR0cHM6Ly9hcGkucXJzZXJ2ZXIuY29tL3YxL2NyZWF0ZS1xci1jb2RlLz9zaXplPTIwMHgyMDAmZGF0YT0=')+encodeURIComponent(pageUrl);
-function beep(ms,freq){try{var a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=freq||680;g.gain.value=0.15;o.connect(g);g.connect(a.destination);o.start();setTimeout(function(){o.stop();a.close()},ms)}catch(e){}}
-var th={amber:{'--bg':'#0a0a0a','--card':'#141414','--text':'#fafafa','--sub':'#888','--accent':'#f59e0b','--soft':'rgba(245,158,11,.14)','--at':'#0a0a0a','--bd':'rgba(255,255,255,.08)'},emerald:{'--bg':'#05110d','--card':'#0b1f18','--text':'#ecfdf5','--sub':'#6ee7b7','--accent':'#10b981','--soft':'rgba(16,185,129,.15)','--at':'#05110d','--bd':'rgba(16,185,129,.15)'},violet:{'--bg':'#0d0714','--card':'#170d24','--text':'#faf5ff','--sub':'#a855f7','--accent':'#c084fc','--soft':'rgba(192,132,252,.15)','--at':'#0d0714','--bd':'rgba(192,132,252,.15)'},light:{'--bg':'#f4f4f5','--card':'#fff','--text':'#18181b','--sub':'#71717a','--accent':'#ea580c','--soft':'rgba(234,88,12,.12)','--at':'#fff','--bd':'rgba(0,0,0,.08)'}};
-function st(n){vib();var t=th.amber;if(n==='emerald')t=th.emerald;if(n==='violet')t=th.violet;if(n==='light')t=th.light;for(var k in t)document.documentElement.style.setProperty(k,t[k]);localStorage.setItem('th',n)}
-var bSt=[530,585,650,705,760,815],bEn=[575,630,695,750,805,860];
-function updBells(d){var bstat=document.getElementById('bstat'),nsk=new Date(d.toLocaleString('en-US',{timeZone:'Asia/Novosibirsk'})),dw=nsk.getDay(),m=nsk.getHours()*60+nsk.getMinutes();if(dw===0){bstat.textContent='Сегодня воскресенье — уроков нет';return}if(m<530){bstat.textContent='До 1-го урока: '+(530-m)+' мин';return}for(var i=0;i<6;i++){var s1=bSt.slice(i,i+1).pop(),e1=bEn.slice(i,i+1).pop();if(m>=s1&&m<e1){bstat.textContent='Сейчас '+(i+1)+'-й урок • до конца '+(e1-m)+' мин';return}if(i<5){var s2=bSt.slice(i+1,i+2).pop();if(m>=e1&&m<s2){bstat.textContent='Перемена • до '+(i+2)+'-го урока '+(s2-m)+' мин';return}}}bstat.textContent='Уроки на сегодня закончились'}
-function ck(){var d=new Date();document.getElementById('nt').textContent=d.toLocaleTimeString('ru-RU',{timeZone:'Asia/Novosibirsk'});document.getElementById('nd').innerHTML=d.toLocaleDateString('ru-RU',{timeZone:'Asia/Novosibirsk',weekday:'long'})+'<br>'+d.toLocaleDateString('ru-RU',{timeZone:'Asia/Novosibirsk',day:'numeric',month:'long'});updBells(d)}
-setInterval(ck,1000);ck();
-var wUrl=atob('aHR0cHM6Ly9hcGkub3Blbi1tZXRlby5jb20vdjEvZm9yZWNhc3Q/bGF0aXR1ZGU9NTUuMDQmbG9uZ2l0dWRlPTgyLjkzJmN1cnJlbnRfd2VhdGhlcj10cnVl');
-fetch(wUrl).then(function(r){return r.json()}).then(function(data){var tmp=Math.round(data.current_weather.temperature);document.getElementById('wtemp').textContent='Новосибирск: '+(tmp>0?'+'+tmp:tmp)+'°C';document.getElementById('wmode').textContent=tmp<=-20?'Мороз: прогулка':'Зарядка на улице'}).catch(function(){document.getElementById('wtemp').textContent='Погода: нет сети'});
-var s=1500,iv=null;
-function ud(){document.getElementById('dp').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function go(){vib();if(!iv)iv=setInterval(function(){if(s>0){s--;ud()}else{pa();beep(600,880);if(navigator.vibrate)navigator.vibrate([200,100,200]);alert('Время вышло!')}},1000)}
-function pa(){vib();clearInterval(iv);iv=null}
-function rs(){vib();pa();s=1500;ud()}
-var defTxt="Пн:Разг. о важном|21;Физика|24;Русский яз.|17;Химия|17;Биология|21;Вер. и статист.|21#Вт:ФП|с/з;Литература|24;География|17;Русский яз.|24;Общество|20;Англ/Инф|19/26#Ср:Англ/Инф|19/25;Геометрия|21;Русский прак.|24;Аэродинамика|23;ФП|с/з;ФП|с/з#Чт:Алгебра|21;История|11;Англ/Инф|19/25;ФП|с/з;ФП|с/з;Химия|17;Россия мои гор.|21#Пт:Алгебра|21;Геометрия|24;Биология|17;Русский язык|24;География|17;ОБзР|110#Сб:Общество|11;Литература|20;Физика|25/26;Англ/Инф|24;Литература|20;Технология|24";
-var daysList=['Пн','Вт','Ср','Чт','Пт','Сб'];
-function getAutoDay(){var nsk=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Novosibirsk'})),dw=nsk.getDay(),hr=nsk.getHours();if(hr>=18)dw=(dw+1)%7;if(dw===0)dw=1;return daysList.slice(dw-1,dw).pop()||'Пн'}
-var curD=getAutoDay();
-function getSchData(){return localStorage.getItem('sch_str')||defTxt}
-function getDayArr(day){var blocks=getSchData().split('#');for(var i=0;i<blocks.length;i++){var p=blocks.slice(i,i+1).pop().split(':');if(p.slice(0,1).pop()===day)return p.slice(1,2).pop().split(';')}return new Array()}
-function renderSch(){document.getElementById('dtabs').innerHTML=daysList.map(function(d){return '<div class="tab '+(d===curD?'act':'')+'" onclick="vib();curD=\''+d+'\';renderSch()">'+d+'</div>'}).join('');var arr=getDayArr(curD);document.getElementById('llist').innerHTML=arr.map(function(item,i){var p=item.split('|');return '<div class="ls" onclick="editL('+i+')"><div><span class="nm">0'+(i+1)+'</span>'+p.slice(0,1).pop()+'</div><span class="cab">каб. '+p.slice(1,2).pop()+'</span></div>'}).join('')}
-function editL(idx){vib();var arr=getDayArr(curD),cur=arr.slice(idx,idx+1).pop().split('|');var n=prompt('Предмет:',cur.slice(0,1).pop());if(n===null)return;var c=prompt('Кабинет:',cur.slice(1,2).pop());if(c===null)return;arr.splice(idx,1,(n||'—')+'|'+(c||'—'));var blocks=getSchData().split('#').map(function(b){var p=b.split(':');return p.slice(0,1).pop()===curD?curD+':'+arr.join(';'):b});localStorage.setItem('sch_str',blocks.join('#'));renderSch()}
-function rstSch(){vib();localStorage.removeItem('sch_str');renderSch()}
-var hws=JSON.parse(localStorage.getItem('hws')||'[]');
-function renderHw(){document.getElementById('hwc').textContent=hws.filter(function(x){return !x.d}).length;document.getElementById('hwlist').innerHTML=hws.map(function(x,i){return '<div class="hb"><label class="hl"><input type="checkbox" '+(x.d?'checked':'')+' onchange="tglHw('+i+',this.checked)"><span class="cb"></span><span class="ht">'+x.t+'</span></label><button class="del" onclick="delHw('+i+')">×</button></div>'}).join('')}
-function tglHw(i,v){vib();var item=hws.slice(i,i+1).pop();item.d=v;saveHw()}
-function delHw(i){vib();hws.splice(i,1);saveHw()}
-function addHw(){vib();var inp=document.getElementById('hwin');if(!inp.value.trim())return;hws.push({t:inp.value.trim(),d:false});inp.value='';saveHw()}
-function saveHw(){localStorage.setItem('hws',JSON.stringify(hws));renderHw()}
-function getAllGr(){return localStorage.getItem('gr_str')||''}
-function getSubjArr(sb){var lines=getAllGr().split('#');for(var i=0;i<lines.length;i++){var p=lines.slice(i,i+1).pop().split(':');if(p.slice(0,1).pop()===sb&&p.slice(1,2).pop())return p.slice(1,2).pop().split(',').map(Number)}return new Array()}
-function setSubjArr(sb,arr){var lines=getAllGr()?getAllGr().split('#'):new Array(),found=false;lines=lines.map(function(l){var p=l.split(':');if(p.slice(0,1).pop()===sb){found=true;return sb+':'+arr.join(',')}return l});if(!found)lines.push(sb+':'+arr.join(','));localStorage.setItem('gr_str',lines.join('#'));renderG()}
-function renderG(){var sb=document.getElementById('subj').value,arr=getSubjArr(sb);document.getElementById('glist').innerHTML=arr.map(function(g,i){return '<span class="gtag" onclick="delG('+i+')">'+g+'</span>'}).join('');var avg=document.getElementById('avg'),ghint=document.getElementById('ghint');if(!arr.length){avg.textContent='0.00';ghint.textContent='Добавьте оценки, чтобы увидеть прогноз';return}var sum=arr.reduce(function(a,b){return a+b},0),av=sum/arr.length;avg.textContent=av.toFixed(2);var target=av<2.5?2.5:(av<3.5?3.5:(av<4.5?4.5:5));if(av>=4.5){ghint.textContent='Отлично! Текущий балл уже на «5»';return}var need=Math.ceil((target*arr.length-sum)/(5-target));ghint.textContent='До оценки «'+(target+0.5)+'» нужно ещё '+need+' пятёрок подряд'}
-function delG(i){vib();var sb=document.getElementById('subj').value,arr=getSubjArr(sb);arr.splice(i,1);setSubjArr(sb,arr)}
-function addG(v){vib();var sb=document.getElementById('subj').value,arr=getSubjArr(sb);arr.push(v);setSubjArr(sb,arr)}
-function clrG(){vib();setSubjArr(document.getElementById('subj').value,new Array())}
-function sv(){vib();var c=0;'h1,h2,h3,h4'.split(',').forEach(function(i){var e=document.getElementById(i);localStorage.setItem(i,e.checked);if(e.checked)c++});document.getElementById('hc').textContent=c+' / 4'}
-var mMap={'А':'.-','Б':'-...','В':'.--','Г':'--.','Д':'-..','Е':'.','Ж':'...-','З':'--..','И':'..','Й':'.---','К':'-.-','Л':'.-..','М':'--','Н':'-.','О':'---','П':'.--.','Р':'.-.','С':'...','Т':'-','У':'..-','Ф':'..-.','Х':'....','Ц':'-.-.','Ч':'---.','Ш':'----','Щ':'--.-','Ъ':'--.--','Ы':'-.--','Ь':'-..-','Э':'..-..','Ю':'..--','Я':'.-.-'};
-var mWords=['КАДЕТ','ПОБЕДА','СВЯЗЬ','РОДИНА','ФИЗИКА','КОСМОС','ЩИТ'];
-function updMorse(){var txt=document.getElementById('minp').value.toUpperCase().replace(/Ё/g,'Е'),res=new Array();for(var i=0;i<txt.length;i++){var ch=txt.charAt(i);if(mMap.hasOwnProperty(ch))res.push(mMap[ch]);else if(ch===' ')res.push('/')}document.getElementById('mout').textContent=res.length?res.join(' ').replace(/\./g,'•').replace(/-/g,'−'):'• − − • • •'}
-function rndMorse(){vib();var w=mWords.slice(Math.floor(Math.random()*mWords.length)).shift();document.getElementById('minp').value=w;updMorse()}
-function playMorse(){vib();var code=document.getElementById('mout').textContent,t=0;for(var i=0;i<code.length;i++){(function(sym,del){setTimeout(function(){if(sym==='•')beep(90,750);if(sym==='−')beep(260,750)},del)})(code.charAt(i),t);t+=(code.charAt(i)==='−'?360:190)}}
-st(localStorage.getItem('th')||'amber');'h1,h2,h3,h4'.split(',').forEach(function(i){document.getElementById(i).checked=localStorage.getItem(i)==='true'});sv();renderSch();renderHw();renderG();
-</script>
-</body>
-</html>
+const themes = ['', 'theme-green', 'theme-blue', 'theme-purple', 'theme-light'];
+let themeIdx = Number(localStorage.getItem('pult_t_idx')) || 0;
+function applyTheme() { document.body.className = themes[themeIdx]; }
+function nextTheme() {
+  themeIdx = (themeIdx + 1) % themes.length;
+  localStorage.setItem('pult_t_idx', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+function getSiteUrl() {
+  const saved = localStorage.getItem('pult_custom_url');
+  if (saved) return saved;
+  const href = window.location.href;
+  if (href.startsWith('file:') || href.includes('localhost')) {
+    return 'https://' + 'github.io/pult';
+  }
+  return href;
+}
+
+function openQR() {
+  const rawUrl = getSiteUrl();
+  const encoded = encodeURIComponent(rawUrl);
+  const img = document.getElementById('qrImg');
+  img.onerror = function() {
+    this.onerror = null;
+    this.src = 'https://' + 'quickchart.io' + '/qr?size=200&text=' + encoded;
+  };
+  img.src = 'https://' + 'https://qrserver.com' + '/v1/create-qr-code/?size=200x200&data=' + encoded;
+  document.getElementById('qrLinkText').textContent = rawUrl;
+  document.getElementById('qrModal').classList.add('open');
+}
+
+function copyPultLink() {
+  const url = getSiteUrl();
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => alert('Ссылка скопирована: ' + url));
+  } else {
+    prompt('Скопируй ссылку:', url);
+  }
+}
+
+function changePultLink() {
+  const cur = getSiteUrl();
+  const next = prompt('Вставь точную ссылку на свой сайт:', cur);
+  if (next && next.trim()) {
+    localStorage.setItem('pult_custom_url', next.trim());
+    openQR();
+  }
+}
+
+const daysRu = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+const monthsRu = ['Января', 'Февраля', 'Марта', 'Апреля', 'Мая', 'Июня', 'Июля', 'Августа', 'Сентября', 'Октября', 'Ноября', 'Декабря'];
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent = now.toLocaleTimeString('ru-RU');
+  document.getElementById('dateBox').innerHTML = daysRu[now.getDay()] + '<br>' + now.getDate() + ' ' + monthsRu[now.getMonth()];
+}
+setInterval(updateClock, 1000); updateClock();
+
+const wUrl = 'https://' + 'https://open-meteo.com' + '/v1/forecast?latitude=55.0415&longitude=82.9346&current_weather=true';
+fetch(wUrl)
+  .then(r => r.json()).then(d => {
+    const t = Math.round(d.current_weather.temperature);
+    document.getElementById('weatherTemp').textContent = 'Новосибирск: ' + (t > 0 ? '+' + t : t) + '°C';
+  }).catch(() => {});
+
+const totalSec = 25 * 60;
+let timerSec = totalSec, timerInt = null;
+function renderTimer() {
+  const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+  const s = String(timerSec % 60).padStart(2, '0');
+  document.getElementById('timerDisplay').textContent = m + ':' + s;
+  document.getElementById('timerBar').style.width = ((timerSec / totalSec) * 100) + '%';
+}
+function startTimer() {
+  if (timerInt) return;
+  document.getElementById('timerDisplay').classList.add('active');
+  document.getElementById('timerCard').classList.add('running-glow');
+  document.getElementById('timerState').textContent = 'Идёт фокус...';
+  timerInt = setInterval(() => {
+    if (timerSec > 0) { timerSec--; renderTimer(); }
+    else { pauseTimer(); alert('Время фокус-сессии вышло!'); }
+  }, 1000);
+}
+function pauseTimer() {
+  clearInterval(timerInt); timerInt = null;
+  document.getElementById('timerDisplay').classList.remove('active');
+  document.getElementById('timerCard').classList.remove('running-glow');
+  document.getElementById('timerState').textContent = 'Пауза';
+}
+function resetTimer() {
+  pauseTimer(); timerSec = totalSec; renderTimer();
+  document.getElementById('timerState').textContent = '25 мин';
+}
+
+const defaultSchedule = {
+  'Пн': [{n:'Разговоры о важном', r:'каб. 20'}, {n:'Алгебра', r:'каб. 15'}, {n:'Русский язык', r:'каб. 20'}, {n:'История', r:'каб. 11'}, {n:'Физика', r:'каб. 25'}, {n:'Физкультура', r:'зал'}],
+  'Вт': [{n:'Геометрия', r:'каб. 15'}, {n:'Химия', r:'каб. 27'}, {n:'Биология', r:'каб. 28'}, {n:'Англ/Инф', r:'каб. 24'}, {n:'Литература', r:'каб. 20'}, {n:'География', r:'каб. 18'}],
+  'Ср': [{n:'Русский язык', r:'каб. 20'}, {n:'Алгебра', r:'каб. 15'}, {n:'Физика', r:'каб. 25'}, {n:'История', r:'каб. 11'}, {n:'Английский', r:'каб. 12'}, {n:'Физкультура', r:'зал'}],
+  'Чт': [{n:'Вероятность и стат.', r:'каб. 15'}, {n:'Химия', r:'каб. 27'}, {n:'Русский язык', r:'каб. 20'}, {n:'Биология', r:'каб. 28'}, {n:'География', r:'каб. 18'}, {n:'ОБЗР', r:'каб. 14'}],
+  'Пт': [{n:'Алгебра', r:'каб. 15'}, {n:'Геометрия', r:'каб. 15'}, {n:'Английский', r:'каб. 12'}, {n:'Информатика', r:'каб. 24'}, {n:'Физкультура', r:'зал'}, {n:'История', r:'каб. 11'}],
+  'Сб': [{n:'Общество', r:'каб. 11'}, {n:'Литература', r:'каб. 20'}, {n:'Физика', r:'каб. 25/26'}, {n:'Англ/Инф', r:'каб. 24'}, {n:'Литература', r:'каб. 20'}, {n:'Технология', r:'каб. 24'}]
+};
+let schedule = JSON.parse(localStorage.getItem('pult_sched')) || defaultSchedule;
+const dayKeys = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+const todayIdx = new Date().getDay();
+let activeDay = (todayIdx >= 1 && todayIdx <= 6) ? dayKeys[todayIdx - 1] : 'Пн';
+
+function renderSchedule() {
+  const grid = document.getElementById('daysGrid'); grid.innerHTML = '';
+  dayKeys.forEach(d => {
+    const b = document.createElement('button');
+    b.className = 'day-btn' + (d === activeDay ? ' active' : '');
+    b.textContent = d;
+    b.onclick = () => { activeDay = d; renderSchedule(); };
+    grid.appendChild(b);
+  });
+  const list = document.getElementById('lessonsList'); list.innerHTML = '';
+  schedule[activeDay].forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'lesson-row';
+    row.innerHTML = '<div class="lesson-left"><span class="lesson-num">0' + (i+1) + '</span><span>' + item.n + '</span></div><span class="room-badge">' + item.r + '</span>';
+    row.onclick = () => {
+      const newName = prompt('Название предмета:', item.n); if (newName === null) return;
+      const newRoom = prompt('Кабинет:', item.r); if (newRoom === null) return;
+      schedule[activeDay][i] = { n: newName || '—', r: newRoom || '—' };
+      localStorage.setItem('pult_sched', JSON.stringify(schedule)); renderSchedule();
+    };
+    list.appendChild(row);
+  });
+}
+function resetSchedule() {
+  if (confirm('Сбросить расписание к стандартному?')) {
+    schedule = JSON.parse(JSON.stringify(defaultSchedule));
+    localStorage.setItem('pult_sched', JSON.stringify(schedule)); renderSchedule();
+  }
+}
+renderSchedule();
+let hwData = JSON.parse(localStorage.getItem('pult_hw')) || [];
+function renderHW() {
+  document.getElementById('hwCount').textContent = hwData.filter(x => !x.done).length;
+  const list = document.getElementById('hwList'); list.innerHTML = '';
+  hwData.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'hw-item' + (item.done ? ' done' : '');
+    div.innerHTML = '<span onclick="toggleHW(' + i + ')" style="flex:1;cursor:pointer">' + item.text + '</span><button class="del-btn" onclick="delHW(' + i + ')">

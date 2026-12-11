@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пульт дня — 9А</title>
+<style>
+:root{--bg:#0a0a0a;--card:#141414;--text:#fafafa;--sub:#888;--accent:#f59e0b;--soft:rgba(245,158,11,.14);--at:#0a0a0a;--bd:rgba(255,255,255,.08)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:14px 12px 28px;max-width:480px;margin-inline:auto;transition:.25s}
+.hd,.tw,.hb,.ls,.ck,.lb{display:flex;justify-content:space-between;align-items:center}
+.hd{margin-bottom:12px}.tw{gap:8px}
+.bg{background:var(--soft);color:var(--accent);font-weight:700;font-size:12px;padding:3px 9px;border-radius:99px}
+h1{font-size:19px;margin:0}
+button,.tab{transition:transform .15s cubic-bezier(.34,1.56,.64,1);cursor:pointer}
+button:active,.tab:active{transform:scale(.92)}
+.sb{background:var(--card);color:var(--text);border:1px solid var(--bd);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:600}
+.sp{display:none;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;margin-bottom:12px}
+.sp.open{display:block}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.to{padding:8px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--text);font-size:12px;font-weight:600;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%}
+.cd{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:15px;margin-bottom:10px}
+.lb{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
+.tm{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.ct{font-size:11px;color:var(--accent);font-weight:700}
+.dt{font-size:12px;color:var(--sub);text-align:right;text-transform:capitalize}
+.bell-bar{background:var(--soft);color:var(--accent);padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700;margin-bottom:10px;text-align:center}
+.tv{font-size:46px;font-weight:700;text-align:center;margin:2px 0 12px;font-variant-numeric:tabular-nums}
+.bt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+button.pr{background:var(--accent);color:var(--at);border:none;padding:10px;border-radius:12px;font-weight:700;font-size:14px}
+button.sc{background:var(--bg);color:var(--text);border:1px solid var(--bd);padding:10px;border-radius:12px;font-weight:600;font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:10px}
+.tab{background:var(--bg);border:1px solid var(--bd);color:var(--sub);padding:6px 0;border-radius:8px;font-size:12px;font-weight:700;text-align:center}
+.tab.act{background:var(--accent);color:var(--at);border-color:var(--accent)}
+.ls,.hb{padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.ls:last-child,.hb:last-child{border:none;padding-bottom:0}
+.nm{color:var(--sub);font-size:12px;margin-right:6px;font-weight:600}
+.cab{color:var(--accent);background:var(--soft);font-weight:600;padding:2px 8px;border-radius:6px;font-size:11px}
+.row{display:flex;gap:6px;margin-bottom:8px}
+input,select{background:var(--bg);border:1px solid var(--bd);color:var(--text);padding:8px 10px;border-radius:10px;font-size:13px;outline:none;width:100%}
+.hl{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1}
+.hb input{display:none}
+.cb{width:19px;height:19px;border-radius:6px;border:2px solid var(--sub);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hb input:checked+.cb{background:var(--accent);border-color:var(--accent)}
+.hb input:checked+.cb::after{content:"✓";color:var(--at);font-size:11px;font-weight:900}
+.hb input:checked~.ht{text-decoration:line-through;color:var(--sub)}
+.del{background:none;border:none;color:var(--sub);font-size:16px;padding:0 6px}
+.gbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.gb{background:var(--bg);border:1px solid var(--bd);color:var(--text);padding:8px;border-radius:10px;font-weight:700;font-size:14px}
+.glist{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.gtag{background:var(--soft);color:var(--accent);padding:4px 9px;border-radius:8px;font-size:13px;font-weight:700}
+.ghint{font-size:12px;color:var(--sub);margin-top:8px;background:var(--bg);padding:8px 10px;border-radius:10px;border:1px solid var(--bd)}
+</style>
+</head>
+<body>
+<div class="hd"><div class="tw"><h1>Пульт дня</h1><span class="bg">9А</span></div><button class="sb" onclick="sp.classList.toggle('open')">Тема</button></div>
+<div class="sp" id="sp">
+  <div class="lb" style="margin:0">Оформление</div>
+  <div class="tg">
+    <button class="to" onclick="st('amber')"><span class="dot" style="background:#f59e0b"></span>Графит</button>
+    <button class="to" onclick="st('emerald')"><span class="dot" style="background:#10b981"></span>Изумруд</button>
+    <button class="to" onclick="st('violet')"><span class="dot" style="background:#a855f7"></span>Аметист</button>
+    <button class="to" onclick="st('light')"><span class="dot" style="background:#ea580c"></span>Светлая</button>
+  </div>
+</div>
+<div class="cd ck"><div><div class="ct">Новосибирск</div><div class="tm" id="nt">--:--:--</div></div><div class="dt" id="nd">...</div></div>
+<div class="cd"><div class="lb"><span>Фокус-таймер</span><span>25 мин</span></div><div class="tv" id="dp">25:00</div><div class="bt"><button class="pr" onclick="go()">Старт</button><button class="sc" onclick="pa()">Пауза</button><button class="sc" onclick="rs()">Сброс</button></div></div>
+<div class="cd">
+  <div class="lb"><span>Расписание (нажми чтобы изменить)</span></div>
+  <div class="bell-bar" id="bstat">Загрузка звонков...</div>
+  <div class="tabs" id="dtabs"></div>
+  <div id="llist"></div>
+</div>
+<div class="cd"><div class="lb"><span>Домашнее задание</span><span id="hwc">0</span></div><div class="row"><input type="text" id="hwin" placeholder="Предмет и задание..."><button class="pr" style="width:auto;padding:0 14px" onclick="addHw()">+</button></div><div id="hwlist"></div></div>
+<div class="cd">
+  <div class="lb"><span>Оценки и средний балл</span><span id="avg" style="color:var(--accent);font-size:13px">0.00</span></div>
+  <select id="subj" onchange="renderG()"><option>Алгебра</option><option>Геометрия</option><option>Русский язык</option><option>Литература</option><option>Физика</option><option>Химия</option><option>Информатика</option><option>Английский</option><option>История</option><option>Обществознание</option><option>Биология</option><option>География</option><option>Технология</option></select>
+  <div class="gbtns"><button class="gb" onclick="addG(5)">+5</button><button class="gb" onclick="addG(4)">+4</button><button class="gb" onclick="addG(3)">+3</button><button class="gb" onclick="addG(2)">+2</button></div>
+  <div class="glist" id="glist"></div>
+  <div class="ghint" id="ghint">Добавьте оценки, чтобы увидеть прогноз</div>
+  <div style="text-align:right;margin-top:6px"><button class="del" style="font-size:11px" onclick="clrG()">Очистить предмет</button></div>
+</div>
+<div class="cd">
+  <div class="lb"><span>Привычки</span><span id="hc">0 / 4</span></div>
+  <div class="hb"><label class="hl"><input type="checkbox" id="h1" onchange="sv()"><span class="cb"></span><span class="ht">Сделать домашнее задание</span></label></div>
+  <div class="hb"><label class="hl"><input type="checkbox" id="h2" onchange="sv()"><span class="cb"></span><span class="ht">Почитать книгу 20 минут</span></label></div>
+  <div class="hb"><label class="hl"><input type="checkbox" id="h3" onchange="sv()"><span class="cb"></span><span class="ht">Выпить 1.5 литра воды</span></label></div>
+  <div class="hb"><label class="hl"><input type="checkbox" id="h4" onchange="sv()"><span class="cb"></span><span class="ht">Тренировка 2 часа</span></label></div>
+</div>
+<script>
+const th={amber:{'--bg':'#0a0a0a','--card':'#141414','--text':'#fafafa','--sub':'#888','--accent':'#f59e0b','--soft':'rgba(245,158,11,.14)','--at':'#0a0a0a','--bd':'rgba(255,255,255,.08)'},emerald:{'--bg':'#05110d','--card':'#0b1f18','--text':'#ecfdf5','--sub':'#6ee7b7','--accent':'#10b981','--soft':'rgba(16,185,129,.15)','--at':'#05110d','--bd':'rgba(16,185,129,.15)'},violet:{'--bg':'#0d0714','--card':'#170d24','--text':'#faf5ff','--sub':'#a855f7','--accent':'#c084fc','--soft':'rgba(192,132,252,.15)','--at':'#0d0714','--bd':'rgba(192,132,252,.15)'},light:{'--bg':'#f4f4f5','--card':'#fff','--text':'#18181b','--sub':'#71717a','--accent':'#ea580c','--soft':'rgba(234,88,12,.12)','--at':'#fff','--bd':'rgba(0,0,0,.08)'}};
+function st(n){const t=th[n]||th.amber;for(let k in t)document.documentElement.style.setProperty(k,t[k]);localStorage.setItem('th',n)}
+const bells=[[530,575],[585,630],[650,695],[705,750],[760,805],[815,860]];
+function updBells(d){
+  const nsk=new Date(d.toLocaleString('en-US',{timeZone:'Asia/Novosibirsk'}));
+  const dw=nsk.getDay(),m=nsk.getHours()*60+nsk.getMinutes();
+  if(dw===0){bstat.textContent='Сегодня воскресенье — уроков нет';return}
+  if(m<bells[0][0]){bstat.textContent='До 1-го урока: '+(bells[0][0]-m)+' мин';return}
+  for(let i=0;i<bells.length;i++){
+    if(m>=bells[i][0]&&m<bells[i][1]){bstat.textContent='Сейчас '+(i+1)+'-й урок • до конца '+(bells[i][1]-m)+' мин';return}
+    if(i<bells.length-1&&m>=bells[i][1]&&m<bells[i+1][0]){bstat.textContent='Перемена • до '+(i+2)+'-го урока '+(bells[i+1][0]-m)+' мин';return}
+  }
+  bstat.textContent='Уроки на сегодня закончились';
+}
+function ck(){const d=new Date();nt.textContent=d.toLocaleTimeString('ru-RU',{timeZone:'Asia/Novosibirsk'});nd.innerHTML=d.toLocaleDateString('ru-RU',{timeZone:'Asia/Novosibirsk',weekday:'long'})+'<br>'+d.toLocaleDateString('ru-RU',{timeZone:'Asia/Novosibirsk',day:'numeric',month:'long'});updBells(d)}
+setInterval(ck,1000);ck();
+let s=1500,iv=null;
+function ud(){dp.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function go(){if(!iv)iv=setInterval(()=>{if(s>0){s--;ud()}else{pa();alert('Время вышло!')}},1000)}
+function pa(){clearInterval(iv);iv=null}
+function rs(){pa();s=1500;ud()}
+const defSch={Пн:[['Разг. о важном','21'],['Физика','24'],['Русский яз.','17'],['Химия','17'],['Биология','21'],['Вер. и статист.','21']],Вт:[['ФП','с/з'],['Литература','24'],['География','17'],['Русский яз.','24'],['Общество','20'],['Англ/Инф','19/26']],Ср:[['Англ/Инф','19/25'],['Геометрия','21'],['Русский прак.','24'],['Аэродинамика','23'],['ФП','с/з'],['ФП','с/з']],Чт:[['Алгебра','21'],['История','11'],['Англ/Инф','19/25'],['ФП','с/з'],['ФП','с/з'],['Химия','17'],['Россия мои гор.','21']],Пт:[['Алгебра','21'],['Геометрия','24'],['Биология','17'],['Русский язык','24'],['География','17'],['ОБзР','110']],Сб:[['Общество','11'],['Литература','20'],['Физика','25/26'],['Англ/Инф','24'],['Литература','20'],['Технология','24']]};
+let sch=JSON.parse(localStorage.getItem('sch'))||defSch,curD='Сб';
+function renderSch(){dtabs.innerHTML=Object.keys(sch).map(d=>`<div class="tab ${d===curD?'act':''}" onclick="curD='${d}';renderSch()">${d}</div>`).join('');llist.innerHTML=sch[curD].map((l,i)=>`<div class="ls" onclick="editL(${i})"><div><span class="nm">0${i+1}</span>${l[0]}</div><span class="cab">каб. ${l[1]}</span></div>`).join('')}
+function editL(i){let n=prompt('Предмет:',sch[curD][i][0]);if(n===null)return;let c=prompt('Кабинет:',sch[curD][i][1]);if(c===null)return;sch[curD][i]=[n||'—',c||'—'];localStorage.setItem('sch',JSON.stringify(sch));renderSch()}
+let hws=JSON.parse(localStorage.getItem('hws'))||new Array();
+function renderHw(){hwc.textContent=hws.filter(x=>!x.d).length;hwlist.innerHTML=hws.map((x,i)=>`<div class="hb"><label class="hl"><input type="checkbox" ${x.d?'checked':''} onchange="hws[${i}].d=this.checked;saveHw()"><span class="cb"></span><span class="ht">${x.t}</span></label><button class="del" onclick="hws.splice(${i},1);saveHw()">×</button></div>`).join('')}
+function addHw(){if(!hwin.value.trim())return;hws.push({t:hwin.value.trim(),d:false});hwin.value='';saveHw()}
+function saveHw(){localStorage.setItem('hws',JSON.stringify(hws));renderHw()}
+let gr=JSON.parse(localStorage.getItem('gr'))||{};
+function renderG(){
+  let sb=subj.value,arr=gr[sb]||new Array();
+  glist.innerHTML=arr.map((g,i)=>`<span class="gtag" onclick="gr['${sb}'].splice(${i},1);saveG()">${g}</span>`).join('');
+  if(!arr.length){avg.textContent='0.00';ghint.textContent='Добавьте оценки, чтобы увидеть прогноз';return}
+  let sum=arr.reduce((a,b)=>a+b,0),av=sum/arr.length;
+  avg.textContent=av.toFixed(2);
+  let target=av<2.5?2.5:(av<3.5?3.5:(av<4.5?4.5:5));
+  if(av>=4.5){ghint.textContent='Отлично! Текущий балл уже на «5»';return}
+  let need=Math.ceil((target*arr.length-sum)/(5-target));
+  ghint.textContent='До оценки «'+(target+0.5)+'» нужно ещё '+need+' пятёрок подряд';
+}
+function addG(v){let sb=subj.value;if(!gr[sb])gr[sb]=new Array();gr[sb].push(v);saveG()}
+function clrG(){gr[subj.value]=new Array();saveG()}
+function saveG(){localStorage.setItem('gr',JSON.stringify(gr));renderG()}
+function sv(){let c=0;['h1','h2','h3','h4'].forEach(i=>{let e=document.getElementById(i);localStorage.setItem(i,e.checked);if(e.checked)c++});hc.textContent=c+' / 4'}
+window.onload=()=>{st(localStorage.getItem('th')||'amber');['h1','h2','h3','h4'].forEach(i=>document.getElementById(i).checked=localStorage.getItem(i)==='true');sv();renderSch();renderHw();renderG()}
+</script>
+</body>
+</html>
